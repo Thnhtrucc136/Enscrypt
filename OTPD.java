@@ -52,8 +52,11 @@ public class OTPD {
             int Pi = (Ci - Ki + 26) % 26;
             M.append((char) ('A' + Pi));
         }
-
+        for (int i = M.length() - 4; i < M.length(); i++) {
+            char m = M.charAt(i);
+            char so = (char) (m - 'A' + '0');
+            M.setCharAt(i, so);
+        }
         System.out.println("M giai ma (chu): " + M);
-        System.out.println("M giai ma (so neu co): " + restoreDigit(M.toString()));
     }
 }
